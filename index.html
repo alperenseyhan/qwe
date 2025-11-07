@@ -1,29 +1,85 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <title>Hoşgeldiniz</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kahve Daveti</title>
   <style>
     body {
-      margin: 0;
-      height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      background-color: #ffffff;
+      height: 100vh;
+      background-color: #f0f0f0;
       font-family: Arial, sans-serif;
-    }
-    .box {
-      padding: 30px 60px;
-      background-color: #007bff;
-      color: #ffffff;
-      font-size: 32px;
-      border-radius: 8px;
       text-align: center;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 50px;
+      color: #333;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+    button {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yes {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #no {
+      background-color: #f44336;
+      color: white;
     }
   </style>
 </head>
 <body>
-  <div class="box">Hoşgeldiniz</div>
+  <h1>Kahve içmeye çıkalım mı?</h1>
+  <div class="buttons">
+    <button id="yes">Evet</button>
+    <button id="no">Hayır</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+
+    noBtn.addEventListener('click', () => {
+      let yesSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      let noSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+
+      // Eğer "Evet" butonu ekranı kaplayacak kadar büyüdüyse durdur
+      if (yesBtn.offsetWidth >= window.innerWidth * 0.9 || yesBtn.offsetHeight >= window.innerHeight * 0.9) {
+        yesBtn.style.width = '100vw';
+        yesBtn.style.height = '100vh';
+        yesBtn.style.fontSize = '3rem';
+        yesBtn.innerText = 'Gidiyoruz! ☕';
+        document.querySelector('.buttons').style.flexDirection = 'column';
+        noBtn.style.display = 'none';
+        return;
+      }
+
+      // Evet büyürken hayır küçülür
+      yesBtn.style.transform = `scale(${1.1})`;
+      noBtn.style.transform = `scale(${0.9})`;
+
+      // Boyut değişikliği
+      yesBtn.style.fontSize = `${yesSize * 1.2}px`;
+      noBtn.style.fontSize = `${noSize * 0.8}px`;
+
+      // Buton boyutlarını güncelle
+      yesBtn.style.padding = `${15 * (yesSize / 20)}px ${40 * (yesSize / 20)}px`;
+      noBtn.style.padding = `${15 * (noSize / 20)}px ${40 * (noSize / 20)}px`;
+    });
+  </script>
 </body>
 </html>
